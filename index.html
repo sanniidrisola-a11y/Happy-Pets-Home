@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Pets Home</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #fffafc;
+  color: #333;
+  text-align: center;
+}
+
+header {
+  background: linear-gradient(135deg, #ff9aa2, #ffb7b2);
+  padding: 25px;
+  color: white;
+}
+
+nav a {
+  margin: 0 12px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+section {
+  padding: 40px 20px;
+}
+
+.hero {
+  width: 300px;
+  height: 300px;
+  margin: 20px auto;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: fade 1.5s ease-in-out;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+video {
+  width: 90%;
+  max-width: 600px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+
+.contact-box {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 350px;
+  margin: auto;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+input, select, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background: #ff6f91;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff4f7a;
+}
+
+footer {
+  background: #ffb6c1;
+  padding: 15px;
+  color: white;
+  margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Happy Pets Home 🐾</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#dogs">Dogs</a>
+    <a href="#cats">Cats</a>
+    <a href="#adopt">Adopt</a>
+    <a href="#admin">Admin</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero">
+    <img id="slideshow" src="https://images.unsplash.com/photo-1558788353-f76d92427f16">
+  </div>
+  <p>Where dogs and cats find loving forever homes ❤️</p>
+
+  <video controls>
+    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+  </video>
+</section>
+
+<!-- DOGS -->
+<section id="dogs">
+  <h2>Dogs for Adoption 🐶</h2>
+  <div class="cards">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d">
+      <p><strong>Buddy</strong><br>2 years • Golden Retriever</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1601758125946-6ec2ef64daf8">
+      <p><strong>Luna</strong><br>1 year • Husky</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATS -->
+<section id="cats">
+  <h2>Cats for Adoption 🐱</h2>
+  <div class="cards">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1595433562696-19d61a4b3b6a">
+      <p><strong>Milo</strong><br>1 year • Tabby</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1606214174585-fe31582dc6ee">
+      <p><strong>Lily</strong><br>2 years • Persian</p>
+    </div>
+  </div>
+</section>
+
+<!-- ADOPTION FORM -->
+<section id="adopt">
+  <h2>Adoption Form 🐾</h2>
+  <form <form action="https://formspree.io/f/HappyPetsHome"method="POST" class="contact-box">
+     <input name="name" placeholder="Your Name" required>
+  <input name="email" type="email" placeholder="Email" required>
+  <input name="phone" placeholder="Phone Number" required>
+
+  <select name="pet" required>
+    <option value="">Choose a Pet</option>
+    <option>Buddy (Dog)</option>
+    <option>Luna (Dog)</option>
+    <option>Milo (Cat)</option>
+    <option>Lily (Cat)</option>
+  </select>
+
+  <button type="submit">Submit Adoption Request</button>
+</form>
+
+  <p id="successMsg"></p>
+</section>
+
+<!-- ADMIN -->
+<section id="admin">
+  <h2>Admin Login 🔐</h2>
+  <div class="contact-box">
+    <input id="adminUser" placeholder="Username">
+    <input id="adminPass" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="loginMsg"></p>
+  </div>
+
+  <ul id="requests"></ul>
+</section>
+
+<footer>
+  <p>📧 happypetshome@email.com | 📞 +1 234 567 890</p>
+</footer>
+
+<script>
+const images = [
+  "https://images.unsplash.com/photo-1558788353-f76d92427f16",
+  "https://images.unsplash.com/photo-1548199973-03cce0bbc87b",
+  "https://images.unsplash.com/photo-1517849845537-4d257902454a"
+];
+
+let i = 0;
+setInterval(() => {
+  document.getElementById("slideshow").src = images[i++ % images.length];
+}, 3000);
+
+// Adoption form
+   ("submit", e => {
+  e.preventDefault();
+  const data = {
+    name: name.value,
+    email: email.value,
+    phone: phone.value,
+    pet: pet.value
+  };
+  let list = JSON.parse(localStorage.getItem("adoptions")) || [];
+  list.push(data);
+  localStorage.setItem("adoptions", JSON.stringify(list));
+  successMsg.innerText = "✅ Application submitted!";
+  e.target.reset();
+});
+
+// Admin login
+function login() {
+  if (adminUser.value === "admin" && adminPass.value === "1234") {
+    requests.innerHTML = "";
+    let list = JSON.parse(localStorage.getItem("adoptions")) || [];
+    list.forEach(r => {
+      let li = document.createElement("li");
+      li.innerText = `${r.name} | ${r.pet} | ${r.phone}`;
+      requests.appendChild(li);
+    });
+  } else {
+    loginMsg.innerText = "❌ Wrong login";
+  }
+}
+</script>
+
+</body>
+</html>
